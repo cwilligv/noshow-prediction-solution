@@ -1,0 +1,141 @@
+
+
+===== DESCRIPTIVE =====
+Sessions 2024+: 6823 | no-shows 356 ( 5.2% )
+No-shows recovered by a later session within 60 days: 20% 
+No-shows whose exam was 0-3 days later and never rebooked: 79.7% 
+Economic cost of one no-show = (1 - rebook) * price + coach hour = CLP 95.228 
+ year sessions noshows  rate           cost
+ 2021      926      15  1.6% CLP  1.428.420
+ 2022     4410     685 15.5% CLP 65.231.180
+ 2023     1657     139  8.4% CLP 13.236.692
+ 2024     2385      86  3.6% CLP  8.189.608
+ 2025     3734     240  6.4% CLP 22.854.720
+ 2026      704      30  4.3% CLP  2.856.840
+Last 12 months: sessions 751 | no-shows 30 | rate 4% | cost CLP 2.856.840 
+
+No-show rate by driver (2024+):
+              driver                      level sessions noshows  rate
+              lead_b                       0-1d     4193     200  4.8%
+              lead_b                       15d+       27       5 18.5%
+              lead_b                       2-3d     1969     113  5.7%
+              lead_b                       4-7d      561      29  5.2%
+              lead_b                      8-14d       73       9 12.3%
+               gap_b               1 day before     6187     315  5.1%
+               gap_b            2-3 days before      212      16  7.5%
+               gap_b             4+ days before       22       0    0%
+               gap_b             same day/after      402      25  6.2%
+                slot                        08h       60       9   15%
+                slot                        09h     2049      83  4.1%
+                slot                     10-11h       96       3  3.1%
+                slot                        12h     1141      49  4.3%
+                slot                     13-14h       55       0    0%
+                slot                        15h     1590      90  5.7%
+                slot                     16-17h      142       5  3.5%
+                slot                     18-20h     1689     117  6.9%
+                slot                    unknown        1       0    0%
+             weekday                        Fri      318      28  8.8%
+             weekday                        Mon     1162      61  5.2%
+             weekday                        Sat       67       7 10.4%
+             weekday                        Sun     1227      75  6.1%
+             weekday                        Thu     1697      80  4.7%
+             weekday                        Tue     1160      62  5.3%
+             weekday                        Wed     1192      43  3.6%
+      urgent_request                          0     4471     238  5.3%
+      urgent_request                          1     2352     118    5%
+          role_group                     driver        9       0    0%
+          role_group electrical/instrumentation      934      41  4.4%
+          role_group                   engineer        4       0    0%
+          role_group                     helper       73       2  2.7%
+          role_group                   mechanic      720      34  4.7%
+          role_group                   operator     1010      51    5%
+          role_group                      other      227      12  5.3%
+          role_group             safety officer        4       1   25%
+          role_group                 supervisor     1213      61    5%
+          role_group                 technician      389      28  7.2%
+          role_group               tradesperson     2240     126  5.6%
+         rescheduled                          0     6647     341  5.1%
+         rescheduled                          1      176      15  8.5%
+ worker_prior_noshow                          0     6607     327  4.9%
+ worker_prior_noshow                          1      216      29 13.4%
+             group_b                          1      512      16  3.1%
+             group_b                        2-5     1240      54  4.4%
+             group_b                        21+     2148     112  5.2%
+             group_b                       6-20     2923     174    6%
+
+Status before session day vs no-show (2025-02+):
+ confirmed_before_day email_before_day sessions noshows  rate
+                    0                0     1007      61  6.1%
+                    0                1     1054     131 12.4%
+                    1                0       19       0    0%
+                    1                1     2053      73  3.6%
+
+Top clients by no-shows (last 12 months, pseudonymised):
+ client sessions noshows  rate cum_share
+    C06      220      17  7.7%     56.7%
+    C02      186       4  2.2%       70%
+    C15       83       3  3.6%       80%
+    C33       22       3 13.6%       90%
+    C08       41       1  2.4%     93.3%
+
+
+===== PREDICTIVE =====
+Train 2024-01.. 2025-06 : 5316 sessions ( 5.3% ) | Test: 1507 sessions, 76 no-shows ( 5% )
+At-booking model   test AUC 0.589 (95% CI 0.52-0.65 )
+Evening-before model test AUC 0.645 (95% CI 0.58-0.71 )
+Calibration (at booking): mean predicted 6.8% vs observed 5% 
+Simple rule (previous no-show OR booked >=4d ahead OR 08h/18-20h): flags 38.2% | captures 53.9% of no-shows
+Unconfirmed the day before: 54.3% of sessions | captures 71.1% | rate 6.6% vs 3.2% 
+Contact 30% riskiest -> reach: at-booking 36.8% | evening-before 51.3% 
+
+
+===== PRESCRIPTIVE =====
+                     lever cost effect   fp_cost    fn_cost break_even_risk
+1   L1a automated reminder  100   0.15 CLP   100 CLP 14.284            0.7%
+2 L1b escalate unconfirmed  600   0.25 CLP   600 CLP 23.807            2.5%
+3     L1c coordinator call 2500   0.35 CLP 2.500 CLP 33.330            7.5%
+
+Policies on test period (realised outcomes), scaled to annual volume ( last12m=751, peak2025=3734 sessions/yr):
+                                                             n share
+Automated reminder to all                                 1507  100%
+Escalate unconfirmed at T-1                                818 54.3%
+Call reserved group (unconf. & prior no-show or lead>=8d)   60    4%
+Call top-30% by at-booking risk                            451 29.9%
+Call all unconfirmed at T-1                                818 54.3%
+Call everyone                                             1507  100%
+                                                          noshows_reached
+Automated reminder to all                                              76
+Escalate unconfirmed at T-1                                            54
+Call reserved group (unconf. & prior no-show or lead>=8d)              13
+Call top-30% by at-booking risk                                        28
+Call all unconfirmed at T-1                                            54
+Call everyone                                                          76
+                                                                     net
+Automated reminder to all                                 CLP    934.899
+Escalate unconfirmed at T-1                               CLP    794.778
+Call reserved group (unconf. & prior no-show or lead>=8d) CLP    283.287
+Call top-30% by at-booking risk                           CLP   -194.266
+Call all unconfirmed at T-1                               CLP   -245.191
+Call everyone                                             CLP -1.234.435
+                                                          net_per_year_last12m
+Automated reminder to all                                         CLP  465.899
+Escalate unconfirmed at T-1                                       CLP  396.071
+Call reserved group (unconf. & prior no-show or lead>=8d)         CLP  141.174
+Call top-30% by at-booking risk                                   CLP  -96.811
+Call all unconfirmed at T-1                                       CLP -122.189
+Call everyone                                                     CLP -615.170
+                                                          net_per_year_peak2025
+Automated reminder to all                                        CLP  2.316.466
+Escalate unconfirmed at T-1                                      CLP  1.969.277
+Call reserved group (unconf. & prior no-show or lead>=8d)        CLP    701.921
+Call top-30% by at-booking risk                                  CLP   -481.346
+Call all unconfirmed at T-1                                      CLP   -607.527
+Call everyone                                                    CLP -3.058.647
+Reserved-call workload: 0.16 calls/working day | rate 21.7% 
+Combined reminder + escalation expected reduction: 30.1% 
+Adjusted odds ratio, confirmed before session day: 0.32 (95% CI 0.24-0.41 )
+
+L2 slot check (test): evening 18-20h no-show 4.8% vs other slots 5.1% 
+L3 timing: share of sessions already scheduled 1 day before exam: 90.7% 
+L4 client concentration: top client = 56.7% of last-12m no-shows; top 3 = 80% | 50% no-show fee would bill CLP 1.316.775 /yr
+Overbooking: expected no-shows per slot-day (last 12m): 0.15 

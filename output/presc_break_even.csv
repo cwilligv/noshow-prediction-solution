@@ -1,0 +1,4 @@
+"lever","cost","effect","fp_cost","fn_cost","break_even_risk"
+"L1a automated reminder",100,0.15,100,14284.2,0.00700074207866034
+"L1b escalate unconfirmed",600,0.25,600,23807,0.0252026714831772
+"L1c coordinator call",2500,0.35,2500,33329.8,0.0750079508427893
