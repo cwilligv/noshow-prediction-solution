@@ -2,6 +2,8 @@
 
 *A descriptive → predictive → prescriptive analytics proof of concept in R, built around one operational decision.*
 
+*Prepared by Christian Willig · June 2026*
+
 ## The business
 
 A **Chilean workforce-training company** prepares workers employed by its client companies (contractors in mining, construction and industrial services) for a mandatory **external competency assessment**.

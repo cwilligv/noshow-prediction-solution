@@ -1,5 +1,6 @@
 # =============================================================================
 # Preparation-session no-shows: descriptive -> predictive -> prescriptive
+# Prepared by Christian Willig - June 2026
 # -----------------------------------------------------------------------------
 # DECISION: every afternoon, what should the operations team do about tomorrow's
 # sessions (standard e-mail / automated reminder / escalate to the client's
@@ -25,7 +26,7 @@ OUT <- "output"; dir.create(OUT, showWarnings = FALSE)
 sink(file.path(OUT, "results.txt"), split = TRUE)
 set.seed(2026)
 
-# ---- Business assumptions (replace with real figures) ------------------------
+# ---- Business assumptions ------------------------
 PRICE           <- 87785  # CLP revenue per billed session (avg of last 12 months of invoices)
 COACH_COST      <- 25000  # CLP coach cost of one session hour (assumed)
 CALL_COST       <- 2500   # CLP coordinator time per confirmation call incl. retries (assumed)
