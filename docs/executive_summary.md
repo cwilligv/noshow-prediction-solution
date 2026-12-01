@@ -1,6 +1,6 @@
 # Preparation-session no-shows: executive summary
 
-*Prepared by Christian Willig · June 2026*
+*Prepared by Christian Willig · November 2026*
 
 *Company: a Chilean workforce-training provider that prepares client companies' workers for an external competency assessment.*
 *Data: 6,823 sessions from Jan-2024 to Nov-2026. 2021–2023 legacy records are used only for the trend.*

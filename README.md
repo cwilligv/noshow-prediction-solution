@@ -2,7 +2,7 @@
 
 *A descriptive → predictive → prescriptive analytics proof of concept in R, built around one operational decision.*
 
-*Prepared by Christian Willig · June 2026*
+*Prepared by Christian Willig · November 2026*
 
 ## The business
 

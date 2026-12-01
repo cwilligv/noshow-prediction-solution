@@ -1,6 +1,6 @@
 # =============================================================================
 # Preparation-session no-shows: descriptive -> predictive -> prescriptive
-# Prepared by Christian Willig - June 2026
+# Prepared by Christian Willig - November 2026
 # -----------------------------------------------------------------------------
 # DECISION: every afternoon, what should the operations team do about tomorrow's
 # sessions (standard e-mail / automated reminder / escalate to the client's
